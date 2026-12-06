@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal homepage of a CSI205TC student Xiangrong Fu - networking and distributed computing portfolio." />
+  <title>Fu Xiangrong | Personal Homepage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#top">FXR<span>.io</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle colour theme">◐</button>
+    </nav>
+
+    <section class="hero" id="top">
+      <p class="hero-kicker">Xi'an Jiaotong-Liverpool University</p>
+      <h1>Hi, I'm <span id="typed-name">Xiangrong Fu</span></h1>
+      <p class="hero-sub">Computer Science student · networking &amp; distributed systems</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <p>
+          I am a third-year Data Science and Big Data Technology student with a strong interest in how data
+          actually moves between machines. My coursework covers socket programming, the
+          TCP/IP stack, DNS and HTTP behaviour, and large-scale data processing with
+          Hadoop and Spark.
+        </p>
+        <p>
+          This page is deployed on GitHub Pages and is itself the subject of a network
+          analysis exercise: domain resolution, ICMP latency, traceroute path and the
+          DNS / TCP / TLS / HTTP request-response chain can all be observed while loading it.
+        </p>
+        <dl class="facts">
+          <div><dt>Programme</dt><dd>Data Science and Big Data Technology</dd></div>
+          <div><dt>Location</dt><dd>Suzhou, China</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Selected projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Video streaming over TCP &amp; UDP</h3>
+          <p>Two Python socket implementation streaming 200 JPEG-encoded frames.
+             On loopback. UDP moved 684,548 bytes in 0.0704 s (77.8 Mbps) against
+             TCP's 0.0826 s (65.8 Mbps); a 3.33 % datagram loss became a 9.5 %
+             frame loss (181 of 200 frames) with a failed SHA-256 check, while the
+             TCP transfer matched its digest exactly.</p>
+          <div class="tags"><span>Python</span><span>Sockets</span><span>Wireshark</span></div>
+        </article>
+        <article class="card">
+          <h3>MapReduce word count</h3>
+          <p>The MapReduce model from scratch in standard Python - map, shuffle,
+             group and reduce kept explicit. Two input files yied Bye 1.
+             Goodbye 1, Hadoop 2, Hello 2, world 2, and a 131-word corpus
+             produces 96 distinct keys.</p>
+          <div class="tags"><span>Python</span><span>MapReduce</span></div>
+        </article>
+        <article class="card">
+          <h3>Hadoop vs Spark</h3>
+          <p>The same 131-word corpus counted with Hadoop Streaming(Python
+             mapper and reducer) and with Spark RDDs and DataFrames - identical
+             96 keys in both engiines - plus a Spark-on-HDFS run on a single-node
+             pseudo-distributed cluster.</p>
+          <div class="tags"><span>Hadoop</span><span>Spark</span><span>HDFS</span></div>
+        </article>
+        <article class="card">
+          <h3>Gesture classification with MLlib</h3>
+          <p>Random forest (20 trees,depth 5) on 2,045 gesture samples:
+             scikit-learn reached accuracy 0.0667 / macro F1 0.660 with a 0.093 s
+             fit; Spark MLlib reached 0.600 / 0.592. Both runs agree that
+             classes 2 and 3 are the most-condused pair.</p>
+          <div class="tags"><span>Spark MLlib</span><span>scikit-learn</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2>Skills</h2>
+      <ul class="skill-list">
+        <li><span>Python</span><i style="--level:92%"></i></li>
+        <li><span>Socket / TCP / UDP</span><i style="--level:85%"></i></li>
+        <li><span>Linux &amp; shell</span><i style="--level:80%"></i></li>
+        <li><span>Spark / Hadoop</span><i style="--level:70%"></i></li>
+        <li><span>HTML / CSS / JS</span><i style="--level:65%"></i></li>
+      </ul>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <p>Prefer email? Reach me at <a href="mailto:xiangrong.fu24@student.xjtlu.edu.cn">xiangrong.fu24@student.xjtlu.edu.cn</a>,
+         or find the repository behind this page on GitHub.</p>
+      <button id="copy-email" class="btn btn-primary">Copy email address</button>
+      <span id="copy-status" class="copy-status" role="status"></span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Xiangrong Fu · Built with plain HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
